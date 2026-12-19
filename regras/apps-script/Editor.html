@@ -3,24 +3,31 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap">
 <style>
-  :root { --tinta: #1f2a44; --ouro: #a8822e; --papel: #faf7f0; --linha: #e4dccb; --suave: #6b6457; --erro: #a33b2b; }
+  /* Tema dos materiais da missão: creme, marrom e laranja, Inter Black nos títulos. */
+  :root { --tinta: #3a261f; --laranja: #ed591b; --papel: #eee9e3; --linha: #ddd3c9; --suave: #6e5a50; --erro: #c2361a;
+          --mono: "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace; }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 14px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--tinta); background: var(--papel); }
-  header { padding: 18px 24px 0; }
-  h1 { font: 600 22px Georgia, serif; margin: 0; }
-  h1 small { font: 13px -apple-system, sans-serif; color: var(--suave); margin-left: 8px; }
-  nav { display: flex; gap: 4px; margin-top: 14px; border-bottom: 1px solid var(--linha); }
-  nav button { border: 0; background: none; padding: 10px 16px; font: inherit; color: var(--suave); cursor: pointer; border-bottom: 2px solid transparent; }
-  nav button[aria-selected="true"] { color: var(--tinta); border-color: var(--ouro); font-weight: 600; }
+  body { margin: 0; font: 14px/1.5 Inter, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--tinta); background: var(--papel); }
+  header { padding: 22px 24px 0; position: relative; overflow: hidden; }
+  header::after { content: ""; position: absolute; top: -30px; right: -40px; width: 260px; height: 90px; transform: rotate(-12deg);
+                  background: linear-gradient(90deg, #f39a1e, #ed591b 55%, #db3d1a); opacity: .85; border-radius: 40% 10% 50% 20%; pointer-events: none; }
+  .selo { display: inline-block; background: var(--tinta); color: #fff; font: 700 11px var(--mono); letter-spacing: .18em; text-transform: uppercase;
+          padding: 6px 12px; border-radius: 6px; transform: rotate(-2deg); box-shadow: 0 2px 6px rgba(58,38,31,.25); }
+  h1 { font: 900 34px/1 Inter, sans-serif; letter-spacing: -.03em; text-transform: uppercase; margin: 12px 0 0; }
+  h1 em { font-style: normal; color: var(--laranja); }
+  nav { display: flex; gap: 4px; margin-top: 16px; border-bottom: 1px solid var(--linha); }
+  nav button { border: 0; background: none; padding: 10px 16px; font: 700 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--suave); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
+  nav button[aria-selected="true"] { color: var(--tinta); border-color: var(--laranja); }
   main { padding: 18px 24px 90px; }
   .ajuda { color: var(--suave); margin: 0 0 14px; }
-  .cartao { background: #fff; border: 1px solid var(--linha); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+  .cartao { background: #fff; border: 0; border-left: 5px solid var(--laranja); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(58,38,31,.08); }
   .topo { display: flex; gap: 10px; align-items: center; }
-  .topo input { flex: 1; font-weight: 600; font-size: 15px; }
-  label { display: block; font-size: 12px; color: var(--suave); margin: 10px 0 4px; }
-  input, select, textarea { font: inherit; color: inherit; border: 1px solid var(--linha); border-radius: 6px; padding: 7px 9px; background: #fff; width: 100%; }
-  input:focus, select:focus { outline: 2px solid var(--ouro); outline-offset: -1px; }
+  .topo input { flex: 1; font-weight: 800; font-size: 15px; }
+  label { display: block; font: 700 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--suave); margin: 12px 0 4px; }
+  input, select, textarea { font: inherit; color: inherit; border: 1px solid var(--linha); border-radius: 8px; padding: 7px 9px; background: #fff; width: 100%; }
+  input:focus, select:focus { outline: 2px solid var(--laranja); outline-offset: -1px; }
   .grade { display: grid; grid-template-columns: 150px 1fr; gap: 0 12px; }
   .grade3 { display: grid; grid-template-columns: 170px 1fr 140px auto; gap: 10px; align-items: end; }
   .dias { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -28,31 +35,36 @@
   .dias button[aria-pressed="true"] { background: var(--tinta); color: #fff; border-color: var(--tinta); }
   .secao { margin-top: 10px; padding-top: 6px; border-top: 1px dashed var(--linha); }
   .chave { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
-  .chave input { width: auto; }
+  .chave input { width: auto; accent-color: var(--laranja); }
+  .chave label { font: 14px/1.4 Inter, sans-serif; text-transform: none; letter-spacing: 0; }
   .remover { border: 0; background: none; color: var(--suave); cursor: pointer; font-size: 18px; padding: 4px 8px; }
   .remover:hover { color: var(--erro); }
-  .novo { border: 1px dashed var(--ouro); background: none; color: var(--ouro); border-radius: 10px; padding: 10px; width: 100%; font: inherit; font-weight: 600; cursor: pointer; }
-  footer { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--linha); padding: 12px 24px; display: flex; gap: 12px; align-items: center; }
-  .salvar { background: var(--tinta); color: #fff; border: 0; border-radius: 8px; padding: 10px 22px; font: inherit; font-weight: 600; cursor: pointer; }
+  .novo { border: 2px dashed var(--laranja); background: none; color: var(--laranja); border-radius: 12px; padding: 10px; width: 100%; font: 800 14px Inter, sans-serif; text-transform: uppercase; letter-spacing: .02em; cursor: pointer; }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; background: var(--papel); border-top: 1px solid var(--linha); padding: 12px 24px; display: flex; gap: 12px; align-items: center; }
+  .salvar { background: linear-gradient(90deg, #f39a1e, #ed591b 60%, #db3d1a); color: #fff; border: 0; border-radius: 10px; padding: 11px 24px; font: 900 15px Inter, sans-serif; text-transform: uppercase; letter-spacing: .02em; cursor: pointer; box-shadow: 0 3px 10px rgba(237,89,27,.35); }
   .salvar:disabled { opacity: .5; cursor: wait; }
   #status { flex: 1; color: var(--suave); }
-  #erros { background: #fbeeea; border: 1px solid #ecc5bc; color: var(--erro); border-radius: 8px; padding: 10px 14px 10px 30px; margin: 0 0 14px; }
+  #erros { background: #fff; border: 0; border-left: 5px solid var(--erro); color: var(--erro); border-radius: 12px; padding: 10px 14px 10px 30px; margin: 0 0 14px; box-shadow: 0 2px 10px rgba(58,38,31,.08); }
   .escolha { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 640px; }
-  .escolha button { text-align: left; background: #fff; border: 1px solid var(--linha); border-radius: 10px; padding: 16px; font: inherit; cursor: pointer; }
-  .escolha button:hover { border-color: var(--ouro); }
-  .escolha strong { display: block; font: 600 16px Georgia, serif; margin-bottom: 4px; }
+  .escolha button { text-align: left; background: #fff; border: 0; border-left: 5px solid var(--laranja); border-radius: 12px; padding: 16px; font: inherit; color: inherit; cursor: pointer; box-shadow: 0 2px 10px rgba(58,38,31,.08); }
+  .escolha button:hover { box-shadow: 0 4px 16px rgba(237,89,27,.25); }
+  .escolha strong { display: block; font: 900 17px Inter, sans-serif; text-transform: uppercase; margin-bottom: 4px; }
   [hidden] { display: none !important; }
   @media (max-width: 640px) {
     header, main { padding-left: 14px; padding-right: 14px; }
     nav { overflow-x: auto; }
+    nav button { padding: 10px 10px; }
     .grade, .grade3, .escolha { grid-template-columns: 1fr !important; }
     footer { padding: 10px 14px; }
+    h1 { font-size: 28px; }
+    header::after { width: 160px; height: 60px; }
   }
 </style>
 </head>
 <body>
 <header>
-  <h1>Pelas Almas <small id="subtitulo">carregando…</small></h1>
+  <span class="selo" id="subtitulo">carregando…</span>
+  <h1>Pelas <em>Almas</em></h1>
   <nav id="abas" role="tablist" hidden></nav>
 </header>
 <main id="conteudo"></main>

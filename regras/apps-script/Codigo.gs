@@ -90,6 +90,14 @@ function escrever(sheet, linhas) {
   range.setValues(linhas);
   sheet.getRange(1, 1, 1, linhas[0].length).setFontWeight('bold');
   sheet.setFrozenRows(1);
+  tema(sheet, linhas[0].length);
+}
+
+// Mesmas cores dos materiais da missão: cabeçalho marrom, linhas creme, aba laranja.
+function tema(sheet, colunas) {
+  sheet.getRange(1, 1, sheet.getMaxRows(), sheet.getMaxColumns()).setFontFamily('Inter').setFontColor('#3a261f').setBackground('#eee9e3');
+  sheet.getRange(1, 1, 1, colunas).setBackground('#3a261f').setFontColor('#ffffff').setFontWeight('bold');
+  sheet.setTabColor('#ed591b');
 }
 
 // ---------- Regras puras (testadas fora do Google, iguais às do app) ----------
