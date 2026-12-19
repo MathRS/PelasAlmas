@@ -42,6 +42,12 @@
   .escolha button:hover { border-color: var(--ouro); }
   .escolha strong { display: block; font: 600 16px Georgia, serif; margin-bottom: 4px; }
   [hidden] { display: none !important; }
+  @media (max-width: 640px) {
+    header, main { padding-left: 14px; padding-right: 14px; }
+    nav { overflow-x: auto; }
+    .grade, .grade3, .escolha { grid-template-columns: 1fr !important; }
+    footer { padding: 10px 14px; }
+  }
 </style>
 </head>
 <body>
@@ -185,7 +191,13 @@ function desenharEscolha(main) {
 
 function mudou() { document.getElementById('status').textContent = 'Alterações não salvas'; }
 function receber(d) { dados = d; erros = []; desenhar(); }
-function falhou(e) { document.getElementById('status').textContent = 'Erro: ' + (e && e.message || e); document.getElementById('salvar').disabled = false; }
+function falhou(e) {
+  var msg = String(e && e.message || e);
+  // Quem só tem acesso de leitor à planilha não consegue salvar.
+  if (/permiss|permission|access|acesso/i.test(msg)) msg = 'Você não tem permissão para editar esta planilha. Peça acesso de editor ao Macro ou à coordenação.';
+  document.getElementById('status').textContent = 'Erro: ' + msg;
+  document.getElementById('salvar').disabled = false;
+}
 
 function preparar(tipo) { google.script.run.withSuccessHandler(receber).withFailureHandler(falhou).preparar(tipo); }
 function salvar() {

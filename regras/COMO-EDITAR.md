@@ -33,6 +33,22 @@ própria planilha, com cartões, seletores de dia e campos de hora e de data. Pa
 
 Só os **editores** da planilha conseguem usar o editor. Quem tem o link só para ver não consegue.
 
+### Editor com link próprio (opcional, bom para o celular)
+
+O mesmo editor pode virar uma página com link próprio, que abre no navegador do celular, sem
+precisar abrir a planilha:
+
+1. No Apps Script, clique em **Implantar → Nova implantação**.
+2. Na engrenagem, escolha o tipo **App da Web**.
+3. Em **Executar como**, escolha **Usuário que acessa o app da Web**. Em **Quem pode acessar**,
+   escolha **Qualquer pessoa com Conta do Google**.
+4. Clique em **Implantar**, autorize e copie o **URL do app da Web**. Salve esse link nos
+   favoritos ou mande para os editores.
+
+Quem não é editor da planilha consegue abrir a página, mas não consegue salvar: aparece um
+aviso pedindo acesso de editor. Depois de mudar o código, use **Implantar → Gerenciar
+implantações → editar → Nova versão** para que o link use o código novo.
+
 *Alternativa sem editor:* criar as abas à mão e importar os modelos de `modelos/` (**Arquivo →
 Importar**, com todas as células formatadas como **Texto simples**).
 

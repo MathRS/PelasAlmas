@@ -23,6 +23,14 @@ function abrirEditor() {
   SpreadsheetApp.getUi().showModalDialog(html, 'Pelas Almas — regras');
 }
 
+// Mesmo editor como página com link próprio (Implantar → Nova implantação → App da Web).
+// Implante com "Executar como: usuário que acessa o app": só quem é editor da planilha consegue salvar.
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Editor')
+    .setTitle('Pelas Almas — regras')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
 // tipo: 'geral' (tem aba Missoes), 'missao' ou null (planilha ainda não preparada).
 function carregar() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
